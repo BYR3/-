@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <style>
+  /* تنسيقات عامة */
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #1a1a1a; /* خلفية داكنة للموقع */
+  }
+
+  /* شريط البحث العائم الأعلى */
+  .search-bar-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    background: rgba(0, 0, 0, 0.7); /* خلفية داكنة شفافة */
+    border-radius: 30px;
+    padding: 5px 15px; /* زيادة البادينج الأفقي لاستيعاب الاسم والشعار */
+    gap: 15px; /* إضافة مسافة بين العناصر */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px); /* فلتر ضبابي احترافي */
+    transition: all 0.3s ease;
+  }
+
+  .search-input {
+    padding: 10px 18px;
+    border-radius: 25px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    width: 250px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  /* تأثير التركيز على حقل البحث */
+  .search-input:focus {
+    box-shadow: 0 0 0 2px gold;
+  }
+
+  .search-button {
+    padding: 10px 18px;
+    border-radius: 25px;
+    border: none;
+    background: gold;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  /* تأثير التحويم على زر البحث */
+
+  /* تنسيقات اسم الموقع والشعار */
+  .site-name {
+    color: gold;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    white-space: nowrap; /* منع الكلمة من الانقسام */
+  }
+
+  .site-logo {
+    color: #1a1a1a;
+    background: gold;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+  }
+  .search-button:hover {
+    background: #ffd700;
+    transform: scale(1.05);
+  }
+
+  /* محتوى الصفحة */
+  .iframe-container {
+    width: 100%;
+    height: 500px; /* الارتفاع الأصلي */
+    overflow: hidden;
+    border: 3px solid gold;
+    border-radius: 15px;
+    position: relative; /* لتمكين وضع الـ overlay بداخله */
+  }
+
+  /* تنسيقات الـ Overlay */
+  .movie-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%; /* يغطي النصف السفلي من الـ iframe-container */
+    background: rgba(0, 0, 0, 0.95); /* خلفية داكنة شبه شفافة */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 500; /* ليكون فوق الـ iframe */
+    opacity: 0; /* مخفي بشكل افتراضي */
+    pointer-events: none; /* لا يتفاعل مع الماوس بشكل افتراضي */
+    transition: opacity 0.5s ease;
+  }
+
+  .movie-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .overlay-title {
+    color: gold;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .overlay-text {
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 80%;
+  }
+
+  .main-iframe {
+    width: 100%;
+    height: 1500px;
+    border: none;
+    margin-top: -80px;
+    background: #000;
+  }
+
+  /* صفحة التواصل */
+  .contact-page {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    max-width: 600px;
+    margin: 80px auto 0;
+  }
+
+  .contact-page h2 {
+    color: gold;
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  .contact-page p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+  }
+
+  .contact-page b {
+    color: gold;
+  }
+
+  .share-button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    background: gold;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(255, 215, 0, 0.4);
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  /* تأثير التحويم على زر المشاركة */
+  .share-button:hover {
+    background: #ffd700;
+    transform: translateY(-2px);
+  }
+
+  /* قسم الرياضة */
+  .sports-section {
+    background-color: #fff0f0;
+    border: 2px solid #c00;
+    border-radius: 15px;
+    padding: 10px;
+    margin: 10px;
+    box-shadow: 0 0 10px rgba(204, 0, 0, 0.3);
+    overflow: hidden;
+    height: 620px;
+  }
+
+  .sports-section h2 {
+    color: #c00;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .sports-iframe-wrapper {
+    width: 100%;
+    height: 580px;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .sports-iframe {
+    margin-top: -20px;
+    border: none;
+  }
+
+  /* الأزرار العائمة بالأسفل */
+  .floating-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+  }
+
+  .nav-button {
+    padding: 12px 18px;
+    border-radius: 50px;
+    background: rgba(0, 0, 0, 0.7); /* خلفية داكنة شفافة */
+    border: 2px solid gold;
+    color: white;
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  /* تأثير التحويم على أزرار التنقل */
+  .nav-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* تحسينات الاستجابة للشاشات الصغيرة */
+  @media (max-width: 600px) {
+    .search-bar-container {
+      top: 10px;
+      padding: 3px;
+      gap: 5px; /* تقليل المسافة على الشاشات الصغيرة */
+    }
+
+    .site-name {
+      font-size: 18px; /* تصغير الخط على الشاشات الصغيرة */
+      padding: 0 5px;
+    }
+
+    .site-logo {
+      width: 25px;
+      height: 25px;
+      font-size: 14px;
+    }
+
+    .search-input {
+      width: 150px; /* تقليل عرض حقل البحث */
+      padding: 8px 15px;
+      font-size: 14px;
+    }
+
+    .search-button {
+      padding: 8px 15px;
+      font-size: 14px;
+    }
+
+    .floating-nav {
+      bottom: 10px;
+      gap: 10px;
+    }
+
+    .nav-button {
+      padding: 10px 15px;
+      font-size: 14px;
+    }
+
+    .contact-page {
+      margin-top: 60px auto 0;
+    }
+  }
+
+  /* --- تنسيقات قسم الرياضة الجديد --- */
+  @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap');
+
+  :root {
+      /* --- THEME COLORS --- */
+      /* These colors are for the components themselves, not the page background */
+      --surface-color: #161b22;    /* Card background */
+      --primary-color: #58a6ff;     /* A bright, accessible blue */
+      --text-color: #c9d1d9;
+      --text-color-secondary: #8b949e;
+      --border-color: #30363d;
+      --border-radius: 12px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  /* --- CORE RESET & FONT --- */
+  /* The 'app-wrapper' is now the root element for styling */
+  .app-wrapper * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Readex Pro', sans-serif;
+  }
+
+  /* --- MAIN CONTAINER --- */
+  /* This container holds everything and ensures spacing */
+  .app-wrapper {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 10px;
+  }
+
+  /* --- TABS NAVIGATION --- */
+  .app-wrapper .tabs-nav {
+      display: flex;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; /* Firefox */
+  }
+  .app-wrapper .tabs-nav::-webkit-scrollbar {
+      display: none; /* Chrome, Safari */
+  }
+
+  .app-wrapper .tab-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      font-size: 0.95em;
+      font-weight: 500;
+      color: var(--text-color-secondary);
+      transition: all 0.25s ease-in-out;
+      flex-shrink: 0;
+      white-space: nowrap;
+      margin-left: 10px;
+      border-radius: 8px;
+  }
+  .app-wrapper .tab-button:first-child {
+      margin-right: 0;
+  }
+  .app-wrapper .tab-button:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+  }
+  .app-wrapper .tab-button.active {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-weight: 600;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 15px rgba(88, 166, 255, 0.3);
+  }
+  .app-wrapper .tab-button .icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+  }
+
+  /* --- TABS CONTENT --- */
+  .app-wrapper .tabs-content {
+      position: relative;
+  }
+
+  .app-wrapper .tab-pane {
+      display: none;
+      animation: fadeIn 0.4s ease;
+  }
+  .app-wrapper .tab-pane.active {
+      display: block;
+  }
+  @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+  }
+
+  .app-wrapper .content-frame {
+      background-color: var(--surface-color);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+  }
+  
+  .app-wrapper #matches.tab-pane.active .content-frame {
+      height: 75vh;
+      display: flex;
+      flex-direction: column;
+  }
+  
+  .app-wrapper .iframe-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+  }
+  
+  .app-wrapper .iframe-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+  }
+  
+  .app-wrapper .content-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background-color: #fff;
+  }
+  
+  .app-wrapper .scoreaxis-iframe {
+      min-height: 600px;
+      transition: height 0.3s ease;
+  }
+</style>
+
+<!-- 🔥 شريط البحث العائم الأعلى -->
+<div class="search-bar-container">
+  <!-- اسم الموقع على اليسار -->
+  <div class="site-name">BJFlix</div>
+  
+  <!-- شريط البحث -->
+  <input id="movieSearchInput" type="text" placeholder="ابحث عن فيلمك المفضل..." class="search-input">
+  <button onclick="searchInIframe()" class="search-button">🔍</button>
+  
+  <!-- شعار الموقع على اليمين -->
+  <div class="site-logo">BX</div>
+</div>
+
+<!-- 🔥 محتوى الصفحة -->
+<div id="home" style="display:block; text-align:center; margin-top:80px;">
+  <div class="iframe-container">
+      <iframe id="movieframe" src="https://moviebox.ph/"
+        class="main-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock">
+      </iframe>
+      
+      <!-- الـ Overlay الذي يظهر عند عرض الفيلم -->
+      <div id="movieOverlay" class="movie-overlay">
+          <h2 class="overlay-title">شاهد الفيلم بجودة عالية على BJFlix!</h2>
+          <p class="overlay-text">
+              نحن في BJFlix نسعى لتقديم أفضل تجربة مشاهدة. يمكنك الاستمتاع بمحتوى الموقع الأصلي، ولكن لا تنسَ أنك تشاهد من خلال موقعنا المميز.
+              <br>
+              **شارك الموقع مع أصدقائك لدعمنا!**
+          </p>
+      </div>
+  </div>
+</div>
+
+<div id="contact" class="contact-page" style="display:none;">
+  <h2>✨ اكتشف عالم الترفيه معنا!</h2>
+  <p>
+    موقعنا هو وجهتك المثالية لأحدث الأفلام والمسلسلات. نحن نؤمن بتقديم تجربة مشاهدة سلسة وممتعة، مع واجهة مستخدم جميلة وتصميم عصري يضع الترفيه بين يديك. مهمتنا هي أن نكون أفضل موقع لمشاهدة المحتوى الذي تحبه.
+  </p>
+  <h3 style="color:gold; font-size:22px; margin-bottom:10px;">💬 تواصل معنا</h3>
+  <p>
+    لأي استفسار أو اقتراح، يسعدنا تواصلك عبر البريد الإلكتروني: <b>brby80393@gmail.com</b>
+  </p>
+  <button onclick="shareSite()" class="share-button">🔗 شارك جمال موقعنا مع أصدقائك</button>
+</div>
+
+<div id="sports" style="display:none; margin-top:20px;">
+  <!-- The new sports content is a full app-wrapper -->
+  <div class="app-wrapper">
+    <nav class="tabs-nav">
+        <button class="tab-button active" onclick="showTab('matches')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20.06,10.15L22.13,12L20.06,13.85L19.2,11.23L20.06,10.15M3.94,10.15L4.8,11.23L3.94,13.85L1.88,12L3.94,10.15M12,2C17.5,2 22,6.5 22,12C22,17.5 17.5,22 12,22C6.5,22 2,17.5 2,12C2,6.5 6.5,2 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z"></path></svg>
+            نتائج مباشرة
+        </button>
+        <button class="tab-button" onclick="showTab('pl')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M15.7,11.29L18.58,8.41L17.17,7L15,9.17L12.83,7L11.42,8.41L14.29,11.29L11.41,14.17L12.83,15.58L15,13.41L17.17,15.58L18.58,14.17L15.7,11.29M21,5H3V19H21V5M3,3H21A2,2 0 0,1 23,5V19A2,2 0 0,1 21,21H3A2,2 0 0,1 1,19V5A2,2 0 0,1 3,3Z"></path></svg>
+            الإنجليزي
+        </button>
+        <button class="tab-button" onclick="showTab('ucl')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12,18.5L9.5,21.23L10.06,17.8L7.3,15.5L10.75,15.25L12,12L13.25,15.25L16.7,15.5L13.94,17.8L14.5,21.23L12,18.5M19.5,10.5L18.69,13.13L19.5,15.5L17.2,15.25L15.5,17.2L14.5,15L12,14.5L9.5,15L8.5,17.2L6.8,15.25L4.5,15.5L5.31,13.13L4.5,10.5L6.8,10.75L8.5,8.8L9.5,11L12,11.5L14.5,11L15.5,8.8L17.2,10.75L19.5,10.5M20,2H4A2,2 0 0,0 2,4V20A2,2 0 0,0 4,22H20A2,2 0 0,0 22,20V4A2,2 0 0,0 20,2Z"></path></svg>
+            دوري الأبطال
+        </button>
+        <button class="tab-button" onclick="showTab('laliga')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20M12,6C8.69,6 6,8.69 6,12C6,15.31 8.69,18 12,18C15.31,18 18,15.31 18,12C18,8.69 15.31,6 12,6M12,16C9.79,16 8,14.21 8,12C8,9.79 9.79,8 12,8C14.21,8 16,9.79 16,12C16,14.21 14.21,16 12,16Z"></path></svg>
+            الإسباني
+        </button>
+        <button class="tab-button" onclick="showTab('seriea')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12,2L12,4.2C15.76,4.2 18.8,7.24 18.8,11C18.8,14.76 15.76,17.8 12,17.8C8.24,17.8 5.2,14.76 5.2,11L5.2,6.2H12V8.2H7.2V11C7.2,13.65 9.35,15.8 12,15.8C14.65,15.8 16.8,13.65 16.8,11C16.8,8.35 14.65,6.2 12,6.2V2Z"></path></svg>
+            الإيطالي
+        </button>
+        <button class="tab-button" onclick="showTab('bundesliga')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12,2.5L14.39,8.44L20.5,9.21L15.95,13.21L17.29,19.28L12,16L6.71,19.28L8.05,13.21L3.5,9.21L9.61,8.44L12,2.5M12,6.1L10.64,9.95L6.6,10.5L9.6,13.1L8.87,17.05L12,14.9L15.13,17.05L14.4,13.1L17.4,10.5L13.36,9.95L12,6.1Z"></path></svg>
+            الألماني
+        </button>
+    </nav>
+
+    <main class="tabs-content">
+        <div id="matches" class="tab-pane active">
+            <div class="content-frame">
+                <div class="iframe-wrapper">
+                    <iframe src="https://www.scorebat.com/embed/livescore/?token=MjI0MjI3XzE3NTQ0MDYxMTVfMzJlNzkzMGMxZDUyZTVhYWNkOThhZDRjMTlkYjg0ZGY0MDhhNTRhNQ==" allowfullscreen allow='autoplay; fullscreen' sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="pl" class="tab-pane">
+            <div class="content-frame">
+                <div class="iframe-wrapper">
+                    <iframe class="scoreaxis-iframe" id="iframe-8fbe6" src="https://www.scoreaxis.com/widget/standings-widget/8?autoHeight=1&inst=8fbe6" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
+                </div>
+            </div>
+        </div>
+        <div id="ucl" class="tab-pane">
+            <div class="content-frame">
+                <div class="iframe-wrapper">
+                    <iframe class="scoreaxis-iframe" id="iframe-ea065" src="https://www.scoreaxis.com/widget/standings-widget/2?autoHeight=1&groupNum=undefined&inst=ea065" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
+                </div>
+            </div>
+        </div>
+        <div id="laliga" class="tab-pane">
+            <div class="content-frame">
+                <div class="iframe-wrapper">
+                    <iframe class="scoreaxis-iframe" id="iframe-30e81" src="https://www.scoreaxis.com/widget/standings-widget/564?autoHeight=1&inst=30e81" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
+                </div>
+            </div>
+        </div>
+        <div id="seriea" class="tab-pane">
+            <div class="content-frame">
+                <div class="iframe-wrapper">
+                    <iframe class="scoreaxis-iframe" id="iframe-582ad" src="https://www.scoreaxis.com/widget/standings-widget/384?autoHeight=1&groupNum=undefined&inst=582ad" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
+                </div>
+            </div>
+        </div>
+        <div id="bundesliga" class="tab-pane">
+            <div class="content-frame">
+                <div class="iframe-wrapper">
+                    <iframe class="scoreaxis-iframe" id="iframe-35bce" src="https://www.scoreaxis.com/widget/standings-widget/82?autoHeight=1&groupNum=undefined&inst=35bce" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+  </div>
+</div>
+
+<!-- 🔥 الأزرار العائمة بالأسفل -->
+<div class="floating-nav">
+
+  <!-- زر الرياضة -->
+  <button onclick="showPage('sports')" class="nav-button">⚽ الرياضة</button>
+
+  <!-- زر الرئيسية في المنتصف -->
+  <button onclick="showPage('home')" class="nav-button">🏠 الرئيسية</button>
+
+  <!-- زر التواصل (تم تعديل النص ليكون تسويقياً) -->
+  <button onclick="showPage('contact')" class="nav-button">✨ موقعنا</button>
+
+</div>
+
+<script>
+function showPage(page) {
+  document.getElementById('home').style.display = "none";
+  document.getElementById('contact').style.display = "none";
+  document.getElementById('sports').style.display = "none";
+  document.getElementById(page).style.display = "block";
+
+  // إخفاء الـ Overlay عند الانتقال لصفحة أخرى غير الرئيسية
+  if (page !== 'home') {
+    toggleMovieOverlay(false);
+  }
+}
+
+// دالة مساعدة يمكن للمستخدم استدعاءها لتفعيل وضع الفيلم والـ Overlay
+function activateMovieMode() {
+    // هذه الدالة تفترض أن الـ iframe قد انتقل بالفعل إلى صفحة الفيلم
+    // وتقوم بتفعيل الـ Overlay
+    toggleMovieOverlay(true);
+}
+
+function shareSite() {
+  if (navigator.share) {
+    navigator.share({
+      title: "موقعي",
+      text: "جرّب هذا الموقع الرائع!",
+      url: window.location.href
+    });
+  } else {
+    alert("المشاركة غير مدعومة في هذا الجهاز.");
+  }
+}
+
+function searchInIframe() {
+  var query = document.getElementById("movieSearchInput").value;
+  if(query.trim() === "") return;
+  var url = "https://moviebox.ph/web/searchResult?keyword=" + encodeURIComponent(query);
+  document.getElementById("movieframe").src = url;
+  // عند البحث، نفترض أننا ما زلنا في صفحة البحث الرئيسية، لذا نخفي الـ Overlay
+  toggleMovieOverlay(false);
+}
+
+// دالة للتحكم في ظهور الـ Overlay
+function toggleMovieOverlay(show) {
+    const overlay = document.getElementById('movieOverlay');
+    if (overlay) {
+        if (show) {
+            overlay.classList.add('active');
+        } else {
+            overlay.classList.remove('active');
+        }
+    }
+}
+
+// ملاحظة: لا يمكننا الكشف عن تغيير الـ URL داخل الـ iframe بسبب قيود الأمان (Cross-Origin).
+// لذلك، يجب على المستخدم استدعاء الدالة toggleMovieOverlay(true) يدوياً
+// عند الانتقال إلى صفحة الفيلم، أو يمكننا ربطها بزر "الرياضة" مؤقتاً للتجربة.
+
+// سأقوم بتعديل دالة showPage لتمكين الـ Overlay عند عرض صفحة "الرئيسية" (حيث يوجد الـ iframe)
+// وسأفترض أن المستخدم سيضغط على زر لتفعيل وضع الفيلم.
+// بما أننا لا نعرف كيف ينتقل المستخدم لصفحة الفيلم، سأضيف دالة مساعدة يمكن للمستخدم استدعاءها.
+// سأقوم بتعديل showPage لتكون جاهزة لاستقبال زر "الرياضة" فقط، وترك "الرئيسية" و "التواصل" كما هي.
+
+// بما أن المستخدم يريد تفعيل الـ Overlay عند الضغط على فيلم، سأضيف دالة مساعدة
+// يمكن للمستخدم ربطها بزر أو حدث ما في موقعه.
+// سأقوم بتعديل showPage لتعطيل الـ Overlay عند الانتقال لصفحة أخرى.
+
+// --- الدوال الجديدة لقسم الرياضة ---
+function showTab(tabId) {
+    const wrapper = document.querySelector('.app-wrapper');
+    wrapper.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+    wrapper.querySelectorAll('.tab-button').forEach(button => button.classList.remove('active'));
+    wrapper.querySelector(`#${tabId}`).classList.add('active');
+    wrapper.querySelector(`.tab-button[onclick="showTab('${tabId}')"]`).classList.add('active');
+}
+(function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = 'https://www.scorebat.com/embed/embed.js?v=arrv';
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'scorebat-jssdk'));
+window.addEventListener("message", event => {
+    if (event.data.appHeight && event.data.inst) {
+        const iframe = document.getElementById(`iframe-${event.data.inst}`);
+        if (iframe) {
+            iframe.style.height = parseInt(event.data.appHeight) + "px";
+        }
+    }
+}, false);
+</script><script>
+// فحص أجهزة الكمبيوتر أو أي شاشة كبيرة
+function blockDesktop() {
+  const ua = navigator.userAgent.toLowerCase();
+  const isPC =
+    ua.includes("windows") ||
+    ua.includes("macintosh") ||
+    (ua.includes("linux") && !ua.includes("android"));
+
+  const bigScreen = window.innerWidth > 900; // أي شاشة أكبر من 900px تعتبر كمبيوتر
+
+  if (isPC || bigScreen) {
+    document.body.innerHTML = `
+      <div style="
+        width:100%;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#000;
+        color:#fff;
+        font-size:26px;
+        text-align:center;
+        padding:20px;
+      ">
+     الرجاء للتشغيل من الهاتف   إصدار الكمبيوتر غير متاح لهذا الموقع.
+      </div>
+    `;
+  }
+}
+
+blockDesktop();
+</script>
+    
+  </body>
+  
+</html>
+    
+  </body>
+  
+</html>
